@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b1c">
-<title>Our Little World ❤️</title>
+<meta name="theme-color" content="#e9a5b4">
+<title>Our Little World ♡</title>
 
 <style>
 * {
@@ -17,105 +17,202 @@
 body {
   min-height: 100vh;
   font-family: Georgia, serif;
+  color: white;
   background:
-    radial-gradient(circle at 20% 20%, #54285d 0%, transparent 35%),
-    radial-gradient(circle at 80% 80%, #392052 0%, transparent 40%),
-    #100b1c;
-  color: #fff;
+    linear-gradient(
+      to bottom,
+      rgba(30,15,35,.12),
+      rgba(30,12,30,.25) 40%,
+      rgba(25,10,28,.78)
+    ),
+    url("our-world-bg.webp") center 48% / cover fixed;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 25px;
-  overflow: hidden;
+  padding: 24px;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 40%,
+    transparent 10%,
+    rgba(35,10,35,.2) 100%
+  );
 }
 
 .container {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 650px;
-  padding: 55px 25px;
-  border: 1px solid rgba(255,255,255,.16);
-  border-radius: 28px;
-  background: rgba(255,255,255,.055);
-  backdrop-filter: blur(18px);
-  box-shadow: 0 20px 80px rgba(0,0,0,.35);
+  padding: 55px 30px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 30px;
+  background: rgba(255,235,241,.13);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 15px 70px rgba(35,10,30,.25);
+  animation: appear 1.2s ease;
+}
+
+.small-title {
+  font-family: Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 10px;
+  color: #ffe4ed;
+  margin-bottom: 25px;
 }
 
 .heart {
-  font-size: 55px;
-  margin-bottom: 25px;
-  animation: heartbeat 1.8s infinite;
+  font-size: 52px;
+  margin-bottom: 22px;
+  animation: heartbeat 2s infinite;
+  filter: drop-shadow(0 0 15px #ffb4d2);
 }
 
 h1 {
-  font-size: clamp(38px, 8vw, 65px);
+  font-size: clamp(42px, 9vw, 76px);
   font-weight: normal;
-  letter-spacing: -2px;
-  margin-bottom: 18px;
-  background: linear-gradient(90deg,#fff,#f5a9d6,#c5a7ff);
-  -webkit-background-clip: text;
-  color: transparent;
+  line-height: 1.1;
+  text-shadow: 0 3px 25px rgba(60,10,40,.4);
+  margin-bottom: 20px;
 }
 
 .subtitle {
-  color: #d5c6e3;
-  font-family: Arial, sans-serif;
-  font-size: 15px;
-  line-height: 1.8;
-  margin-bottom: 35px;
+  font-size: 17px;
+  line-height: 1.9;
+  color: #fff0f4;
+  margin-bottom: 30px;
+}
+
+.divider {
+  width: 70px;
+  height: 1px;
+  background: rgba(255,255,255,.7);
+  margin: 0 auto 28px;
 }
 
 .button {
   display: inline-block;
-  padding: 15px 32px;
-  border-radius: 40px;
-  background: linear-gradient(100deg,#d77bb7,#9873dc);
-  color: white;
+  padding: 16px 30px;
+  border-radius: 50px;
+  color: #8f4567;
+  background: linear-gradient(120deg,#fff0f4,#ffd2e0);
   text-decoration: none;
   font-family: Arial, sans-serif;
-  font-size: 14px;
-  letter-spacing: 1px;
-  box-shadow: 0 8px 30px rgba(190,105,190,.25);
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+  box-shadow: 0 8px 30px rgba(255,170,200,.25);
+}
+
+.button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(255,170,200,.5);
 }
 
 .footer {
-  margin-top: 45px;
-  color: #a99ab7;
+  margin-top: 42px;
   font-family: Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 2px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #ffe0eb;
+}
+
+.petal {
+  position: fixed;
+  z-index: 0;
+  top: -30px;
+  color: #ffd2e0;
+  font-size: 20px;
+  pointer-events: none;
+  animation: fall linear infinite;
+  opacity: .7;
+}
+
+.petal:nth-child(1) { left: 10%; animation-duration: 12s; }
+.petal:nth-child(2) { left: 35%; animation-duration: 16s; animation-delay: 3s; }
+.petal:nth-child(3) { left: 65%; animation-duration: 14s; animation-delay: 1s; }
+.petal:nth-child(4) { left: 85%; animation-duration: 18s; animation-delay: 5s; }
+
+@keyframes fall {
+  to {
+    transform: translate(60px, 110vh) rotate(360deg);
+  }
 }
 
 @keyframes heartbeat {
-  0%,100% { transform: scale(1); }
   50% { transform: scale(1.15); }
 }
 
-@media(max-width:480px) {
-  .container { padding: 45px 20px; }
+@keyframes appear {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:600px) {
+  body {
+    background-attachment: scroll;
+    padding: 18px;
+  }
+
+  .container {
+    padding: 48px 20px;
+  }
+
+  .subtitle {
+    font-size: 15px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
 
 <body>
-  <main class="container">
-    <div class="heart">❤️</div>
 
-    <h1>Our Little World</h1>
+<div class="petal">✿</div>
+<div class="petal">♡</div>
+<div class="petal">✿</div>
+<div class="petal">♡</div>
 
-    <p class="subtitle">
-      Somewhere between two hearts,<br>
-      we created a world of our own.<br>
-      A little place where it's always us.
-    </p>
+<main class="container">
 
-    <a class="button" href="#welcome">
-      A WORLD OF OUR OWN ✨
-    </a>
+  <div class="small-title">A place made for two souls</div>
 
-    <div class="footer">
-      MADE WITH LOVE · JUST FOR TWO
-    </div>
-  </main>
+  <div class="heart">♡</div>
+
+  <h1>Our Little World</h1>
+
+  <div class="divider"></div>
+
+  <p class="subtitle">
+    In a world full of places,<br>
+    you're my favourite place to be.<br>
+    <span style="color:#ffd0e2">And this little world belongs to us.</span>
+  </p>
+
+  <a class="button" href="#our-story">
+    ENTER OUR LITTLE WORLD ♡
+  </a>
+
+  <div class="footer">
+    JUST YOU · JUST ME · FOREVER US
+  </div>
+
+</main>
+
 </body>
 </html>
