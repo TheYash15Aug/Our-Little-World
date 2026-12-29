@@ -25,10 +25,11 @@ export default function Home() {
           <br />
           <span>And this little world belongs to us.</span>
         </p>
+   <a className="enter" href="/login">
 
-        <button className="enter">
-          Enter Our World ♡
-        </button>
+     Enter Our World ♡
+
+   </a>
 
         <p className="footer">
           JUST YOU · JUST ME · FOREVER US
@@ -122,6 +123,8 @@ export default function Home() {
         }
 
         .enter {
+          display: inline-block;
+          text-decoration: none;
           border: none;
           border-radius: 50px;
           padding: 16px 32px;
